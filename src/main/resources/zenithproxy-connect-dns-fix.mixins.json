@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.zenithproxy.connectdnsfix.mixin",
+  "plugin": "dev.zenithproxy.connectdnsfix.mixin.VersionMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "priority": 1000,
+  "client": [
+    "ConnectScreenThreadMixin",
+    "ConnectScreenThreadMixin264"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

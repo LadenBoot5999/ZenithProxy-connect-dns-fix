@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+}
+
+group = 'dev.zenithproxy.connectdnsfix'
+version = '1.2.0'
+
+base {
+    archivesName = 'ZenithProxy-connect-dns-fix'
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+configurations.all {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'org.ow2.asm') {
+            details.useVersion '9.10.1'
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'net.fabricmc:fabric-loader:0.20.1'
+    compileOnly 'io.github.llamalad7:mixinextras-fabric:0.5.5'
+    compileOnly 'net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand version: project.version
+    }
+}
+
+java {
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-proc:none']
+}

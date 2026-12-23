@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "zenithproxy-connect-dns-fix",
+  "version": "${version}",
+  "name": "ZenithProxy Connect DNS Fix",
+  "description": "Avoids reverse DNS lookups for numeric server addresses during the Minecraft connect flow. Supports Minecraft 1.21.1-1.21.11 and 26.4-26.4.1.",
+  "authors": [
+    "ZenithProxy Connect DNS Fix"
+  ],
+  "environment": "client",
+  "mixins": [
+    "zenithproxy-connect-dns-fix.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": [
+      ">=1.21.1 <1.21.12",
+      ">=26.4 <26.5"
+    ],
+    "java": ">=21"
+  }
+}
